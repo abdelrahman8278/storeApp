@@ -1,0 +1,69 @@
+<div class="dashboard p-4">
+  <!-- Summary Cards -->
+  <div class="grid">
+    @for (card of summaryCards; track card.value) {
+        <div class="col-12 md:col-3">
+          <p-card [header]="card.title" [subheader]="card.subtitle" class="summary-card">
+            <div class="text-3xl font-bold">{{ card.value }}</div>
+            <small class="text-color-secondary">{{ card.change }}</small>
+          </p-card>
+        </div>
+    }
+  </div>
+
+  <!-- Recent Orders -->
+  <p-card header="Recent Orders" class="mt-4">
+    <p-table [value]="recentOrders" [paginator]="true" [rows]="5" responsiveLayout="scroll">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Order ID</th>
+          <th>Customer</th>
+          <th>Date</th>
+          <th>Amount</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-order>
+        <tr>
+          <td>{{ order.id }}</td>
+          <td>{{ order.customer }}</td>
+          <td>{{ order.date }}</td>
+          <td>{{ order.amount | currency }}</td>
+          <td>
+            <p-tag [value]="order.status" [severity]="getStatusSeverity(order.status)"></p-tag>
+          </td>
+          <td>
+            <button pButton icon="pi pi-ellipsis-v" class="p-button-text"></button>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </p-card>
+
+  <!-- Top Products -->
+  <p-card header="Top Products" class="mt-4">
+    <p-table [value]="topProducts" [paginator]="true" [rows]="5" responsiveLayout="scroll">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Product Name</th>
+          <th>Category</th>
+          <th>Stock</th>
+          <th>Price</th>
+          <th>Actions</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-product>
+        <tr>
+          <td>{{ product.name }}</td>
+          <td><p-tag [value]="product.category"></p-tag></td>
+          <td>{{ product.stock }}</td>
+          <td>{{ product.price | currency }}</td>
+          <td>
+            <button pButton icon="pi pi-ellipsis-v" class="p-button-text"></button>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </p-card>
+</div>

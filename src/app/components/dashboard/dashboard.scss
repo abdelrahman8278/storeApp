@@ -1,0 +1,9 @@
+.dashboard {
+  .summary-card {
+    text-align: center;
+  }
+
+  ::ng-deep .p-card {
+    height: 100%;
+  }
+}

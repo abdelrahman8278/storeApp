@@ -1,0 +1,64 @@
+<div class="login-wrapper">
+  <!-- Left Panel -->
+  <div class="left-panel">
+    <img src="assets/login.jpg" class="illustration" alt="Login illustration" />
+  </div>
+
+  <!-- Right Panel -->
+  <div class="right-panel">
+    <div class="card login-card">
+
+      <h2 class="title">Welcome Back</h2>
+      <p class="subtitle">Enter your credentials to access your orders management portal.</p>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+        <!-- Email -->
+        <div class="p-field">
+          <label>Email</label>
+          <input
+            type="email"
+            pInputText
+            placeholder="abooda"
+            formControlName="username"
+          />
+          <small class="error" *ngIf="username?.invalid && username?.touched">
+            Valid email is required.
+          </small>
+        </div>
+
+        <!-- Password -->
+        <div class="p-field">
+          <label>Password</label>
+          <input
+            type="password"
+            pPassword
+            toggleMask="true"
+            feedback="false"
+            formControlName="password"
+          />
+          <small class="error" *ngIf="password?.invalid && password?.touched">
+            Password is required.
+          </small>
+        </div>
+
+        <div class="forgot">
+          <a>Forgot Password?</a>
+        </div>
+
+        <button
+          pButton
+          label="Login"
+          class="p-button-primary login-btn"
+          [disabled]="loginForm.invalid"
+        ></button>
+
+        <p class="create-account">
+          Don't have an account?
+          <a>Create Account</a>
+        </p>
+      </form>
+
+    </div>
+  </div>
+</div>
